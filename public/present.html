@@ -1506,6 +1506,8 @@ body:not(.presenter) .pvonly{display:none}
 #admin .pairbox input{width:100%;margin-top:6px;font:500 13px var(--mono);padding:8px;border-radius:6px;border:1px solid #3A3E48;background:#1B1E24;color:#fff}
 .ub.lite{background:transparent;border-style:dashed}
 button.menu{border-style:dashed}
+.s-mu2 .msbtn{position:absolute;right:0;top:170px;background:var(--ember);color:#fff;border:0;border-radius:24px;padding:9px 18px;font:650 19px var(--sans);letter-spacing:-.01em;cursor:pointer}
+.s-mu2 .msbtn:hover{background:var(--ember-d)}
 </style></head><body><div id="stage"><div id="deck"><!-- ==================================================================
      SESSION 01 · BUILDING THE OPPORTUNITY (19 teaching slides)
      ================================================================== -->
@@ -1714,7 +1716,7 @@ button.menu{border-style:dashed}
       <ul><li>Customer profile</li><li>Customer needs</li><li>Ability &amp; willingness to pay</li></ul></div>
     <div class="col b msel ctl" data-s="2" data-act="det" title="Show the illustrative market size"><div class="n">02</div><h3>Market Size</h3><div class="qq">How big is the opportunity?</div>
       <div class="vis"><svg viewBox="0 0 360 150"><circle cx="150" cy="76" r="72" fill="#EDE7DB"/><circle cx="150" cy="96" r="44" fill="#E2D8C6"/><circle cx="130" cy="112" r="22" fill="#D9481C"/><path d="M234,40 h70" stroke="#7A7F8A" stroke-width="2"/><path d="M200,82 h104" stroke="#7A7F8A" stroke-width="2"/><path d="M152,118 h152" stroke="#D9481C" stroke-width="2"/></svg></div>
-      <ul><li>Number of potential customers</li><li>Estimated market value</li><li>Achievable market share</li></ul></div>
+      <ul><li>Number of potential customers</li><li>Estimated market value</li><li>Achievable market share</li></ul><button class="msbtn ctl" type="button" data-act="det">Our example →</button></div>
     <div class="col b" data-s="3"><div class="n">03</div><h3>Competitor Analysis</h3><div class="qq">Who are we competing with?</div>
       <div class="vis"><svg viewBox="0 0 360 150"><g stroke-linecap="round"><path d="M40,146 h280" stroke="#14161B" stroke-width="3"/><rect x="60" y="60" width="44" height="86" fill="#CFC6B6"/><rect x="124" y="30" width="44" height="116" fill="#CFC6B6"/><rect x="188" y="82" width="44" height="64" fill="#CFC6B6"/><rect x="252" y="46" width="44" height="100" fill="none" stroke="#D9481C" stroke-width="4" stroke-dasharray="7 7"/></g></svg></div>
       <ul><li>Direct &amp; indirect competitors</li><li>Pricing &amp; service offerings</li><li>Strengths &amp; weaknesses</li></ul></div>
@@ -5117,7 +5119,7 @@ var qrcode = function() {
    Each domain has its own version, storage key, reset and sync message.
    ==================================================================== */
 var FE = window.FinanceEngine;
-var CFG = { server: '', build: '2026-11-30 06:29' };
+var CFG = { server: '', build: '2026-11-30 11:53' };
 var APP = 'from-idea-to-venture';
 var SCHEMA = 2;
 var isP = /^#presenter/.test(location.hash);
