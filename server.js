@@ -280,9 +280,11 @@ const server = http.createServer(async (req, res) => {
       if (!poll.open) return send(res, 409, { error: 'Voting is closed.' });
       const o = +b.option;
       if (!(o >= 0 && o < 4)) return send(res, 400, { error: 'bad option' });
-      if (b.pid in poll.votes) return send(res, 200, { ok: true, duplicate: true, option: poll.votes[b.pid], epoch: poll.epoch });
+      // one vote per phone: a second answer while the poll is open REPLACES the first (never counted twice)
+      const prev = (b.pid in poll.votes) ? poll.votes[b.pid] : null;
+      if (prev === o) return send(res, 200, { ok: true, duplicate: true, option: o, epoch: poll.epoch });
       poll.votes[b.pid] = o; broadcast();
-      return send(res, 200, { ok: true, option: o, epoch: poll.epoch });
+      return send(res, 200, { ok: true, option: o, changed: prev !== null, epoch: poll.epoch });
     }
     if (p === '/api/idea') {
       if (!validPid(b.pid)) return send(res, 400, { error: 'bad participant id' });

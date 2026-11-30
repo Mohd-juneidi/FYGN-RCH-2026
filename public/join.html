@@ -76,7 +76,7 @@ footer{padding:14px 20px 18px;font-size:12px;color:var(--mut);line-height:1.4;bo
     <div class="eyebrow" id="pollEyebrow">Live poll</div>
     <h1 id="pollQ"></h1>
     <div class="opts" id="opts"></div>
-    <div class="note" id="pollNote">Tap one answer. You can vote once.</div>
+    <div class="note" id="pollNote">Tap one answer. You can change it while voting is open.</div>
   </section>
 
   <section class="view" id="v-idea">
@@ -145,22 +145,23 @@ function drawPoll(p, mine){
   if(sig===drawn)return; drawn=sig;
   $('pollEyebrow').textContent=p.id==='source'?'Live poll · Idea Generation':'Live poll · Market Validation';
   $('pollQ').textContent=p.q;
-  var box=$('opts'); box.innerHTML=''; box.classList.toggle('locked',mine!==null);
+  var box=$('opts'); box.innerHTML=''; box.classList.toggle('locked',mine!==null&&!p.open);
   p.options.forEach(function(o,i){
     var b=document.createElement('button'); b.className='opt'+(mine===i?' sel':''); b.type='button';
     b.innerHTML='<b></b><span></span>'; b.querySelector('b').textContent=o.k;
     var s=b.querySelector('span'); s.textContent=o.label; if(o.quote){var em=document.createElement('em');em.textContent=o.quote;s.appendChild(em)}
-    if(mine!==null||!p.open)b.disabled=true;
+    if(!p.open)b.disabled=true;
     b.onclick=function(){vote(p,i)};
     box.appendChild(b);
   });
   var n=$('pollNote');
-  if(mine!==null){n.className='note ok';n.textContent='Vote received. Results appear on the main screen.'}
+  if(mine!==null&&p.open){n.className='note ok';n.textContent='Vote received. Changed your mind? Tap another answer while voting is open.'}
+  else if(mine!==null){n.className='note ok';n.textContent='Vote received. Results appear on the main screen.'}
   else if(!p.open){n.className='note';n.textContent='Voting has closed.'}
-  else {n.className='note';n.textContent='Tap one answer. You can vote once.'}
+  else {n.className='note';n.textContent='Tap one answer. You can change it while voting is open.'}
 }
 function vote(p,i){
-  if(sending)return; sending=true;
+  if(sending||!p.open)return; if(store('fiv.v.'+p.id+'.'+p.epoch)===String(i))return; sending=true;
   post('/api/vote',{pid:pid,poll:p.id,option:i}).then(function(r){
     sending=false;
     if(r.ok){ store('fiv.v.'+p.id+'.'+(r.epoch||p.epoch), String(r.option)); drawn=''; render(); }
