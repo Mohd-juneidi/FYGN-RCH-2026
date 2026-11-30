@@ -1,0 +1,13 @@
+# Render.com blueprint: New > Blueprint, pick the repository that contains these files.
+services:
+  - type: web
+    name: from-idea-to-venture-live
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: PRESENTER_KEY
+        generateValue: true

@@ -1,0 +1,10 @@
+{
+  "name": "from-idea-to-venture-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live audience interaction server for From Idea to Venture (Session 01 polls and idea wall; the deck is served at /present). Zero dependencies.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
