@@ -1508,6 +1508,7 @@ body:not(.presenter) .pvonly{display:none}
 button.menu{border-style:dashed}
 .s-mu2 .msbtn{position:absolute;right:0;top:170px;background:var(--ember);color:#fff;border:0;border-radius:24px;padding:9px 18px;font:650 19px var(--sans);letter-spacing:-.01em;cursor:pointer}
 .s-mu2 .msbtn:hover{background:var(--ember-d)}
+.poll.novotes .based{opacity:1;color:var(--ember);text-transform:none;letter-spacing:0;font:600 26px var(--sans)}
 </style></head><body><div id="stage"><div id="deck"><!-- ==================================================================
      SESSION 01 · BUILDING THE OPPORTUNITY (19 teaching slides)
      ================================================================== -->
@@ -5119,7 +5120,7 @@ var qrcode = function() {
    Each domain has its own version, storage key, reset and sync message.
    ==================================================================== */
 var FE = window.FinanceEngine;
-var CFG = { server: '', build: '2026-11-30 11:53' };
+var CFG = { server: '', build: '2026-11-30 11:59' };
 var APP = 'from-idea-to-venture';
 var SCHEMA = 2;
 var isP = /^#presenter/.test(location.hash);
@@ -5757,9 +5758,9 @@ function renderPoll(s){
   s.querySelector('.jn').textContent = d.joined || 0;
   s.querySelector('.vt').textContent = p.total || 0;
   var counts = p.revealed && p.counts ? p.counts : null, total = counts ? counts.reduce(function(a,b){return a+b;},0) : 0;
-  var show = !!(counts && total > 0), sig = show ? counts.join(',') + A.mode : '';
+  var show = !!(counts && total > 0), none = !!(p.revealed && !show), sig = show ? counts.join(',') + A.mode : none ? 'none' + A.mode : '';
   if(s._sig === sig) return; s._sig = sig;
-  s.classList.toggle('revealed', show);
+  s.classList.toggle('revealed', show); s.classList.toggle('novotes', none);
   var max = show ? Math.max.apply(null, counts) : -1;
   $$('.popt', s).forEach(function(o,i){
     var f = o.querySelector('.fill');
@@ -5769,7 +5770,7 @@ function renderPoll(s){
     countUp(o.querySelector('.res b'), Math.round(counts[i]/total*100), '%');
     o.querySelector('.res span').textContent = counts[i]+(counts[i]===1?' vote':' votes');
   });
-  s.querySelector('.based').textContent = show ? (offl ? 'Show of hands · '+total+' counted' : A.mode==='demo' ? 'Demo Mode — simulated · '+total : 'Based on '+total+(total===1?' vote':' votes')) : '';
+  s.querySelector('.based').textContent = show ? (offl ? 'Show of hands · '+total+' counted' : A.mode==='demo' ? 'Demo Mode — simulated · '+total : 'Based on '+total+(total===1?' vote':' votes')) : none ? (offl ? 'No hands counted yet.' : 'No votes yet.') : '';
 }
 function renderIdeas(s){
   var d = D(), I = d.ideas, offl = A.mode==='offline';
@@ -6539,7 +6540,7 @@ function panelHTML(){
     var id = s.dataset.poll, p = d.polls[id] || {}, cnt = p.counts || null, offl = A.mode==='offline';
     h += '<h4>'+(id==='source'?'Poll · Where ideas come from':'Poll · Market evidence')+'</h4>';
     h += '<div class="rowb"><button class="'+(p.open?'on':'go')+'" data-act="openPoll" data-poll="'+id+'">'+(offl?'Hands up':'Open Poll')+'</button><button data-act="closePoll" data-poll="'+id+'"'+(p.open?'':' disabled')+'>Close Poll</button><button class="'+(p.revealed?'on':'')+'" data-act="reveal" data-poll="'+id+'">Reveal Results</button><button data-act="hideResults" data-poll="'+id+'"'+(p.revealed?'':' disabled')+'>Hide Results</button><button class="warn" data-act="resetPoll" data-poll="'+id+'">Reset Poll</button></div>';
-    h += '<div class="stat"><span>Status <b>'+(p.revealed?'Results shown':p.open?'Open':'Closed')+'</b></span><span>Votes <b>'+(p.total||0)+'</b></span>'+(A.mode==='live'&&cnt?'<span class="muted">Private counts: hidden on screen until you reveal</span>':'')+'</div><div class="cnts">';
+    h += '<div class="stat"><span>Status <b>'+(p.revealed?(p.total?'Results shown':'Revealed, but 0 votes: press '+(offl?'+ to count hands':'Open Poll and let phones vote')+', then Reveal again'):p.open?'Open':'Closed')+'</b></span><span>Votes <b>'+(p.total||0)+'</b></span>'+(A.mode==='live'&&cnt?'<span class="muted">Private counts: hidden on screen until you reveal</span>':'')+'</div><div class="cnts">';
     POLLOPT[id].forEach(function(o,i){
       h += '<div><small>'+'ABCD'[i]+' · '+esc(o)+'</small><b>'+(cnt?cnt[i]:'–')+'</b>'+(offl?'<div class="hb"><button data-act="hand" data-poll="'+id+'" data-o="'+i+'" data-d="-1">−</button><button data-act="hand" data-poll="'+id+'" data-o="'+i+'" data-d="1">+</button><button data-act="hand" data-poll="'+id+'" data-o="'+i+'" data-d="10">+10</button></div>':'')+'</div>';
     });
